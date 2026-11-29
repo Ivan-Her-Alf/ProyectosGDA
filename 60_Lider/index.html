@@ -20,7 +20,7 @@ function renderDatos(){
     `${campo('NombreCompletoLider','Nombre completo del líder')}`+
     `<div class="fila"><div class="grupo"><label class="etiqueta" for="Marca">Marca <span class="req">*</span></label><select id="Marca" class="campo">${opcionesSelect(marcas,estado.Marca,'Selecciona una marca')}</select></div><div class="grupo"><label class="etiqueta" for="SucursalCatalogo">Sucursal <span class="req">*</span></label><select id="SucursalCatalogo" class="campo" ${estado.Marca?'':'disabled'}>${opcionesSelect(sucursales,estado.SucursalCatalogo,'Selecciona una sucursal')}<option value="__OTRA__" ${estado.SucursalCatalogo==='__OTRA__'?'selected':''}>Otra sucursal / no está en el catálogo</option></select><div class="campo-manual" ${estado.SucursalCatalogo==='__OTRA__'?'':'hidden'}>${campo('SucursalManual','Escribe la sucursal',estado.SucursalManual)}</div></div></div>`+
     `${campo('CorreoLider','Correo del líder','email')}`+
-    `${campo('NumeroColab','Número del colaborador','text','inputmode="numeric"')}`;
+    `${campo('NumeroColab','Número de nómina del colaborador','text','inputmode="numeric"')}`;
   $('NombreCompletoLider').oninput=e=>estado.NombreCompletoLider=e.target.value;
   $('CorreoLider').oninput=e=>estado.CorreoLider=e.target.value;
   $('NumeroColab').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');estado.NumeroColab=e.target.value};
